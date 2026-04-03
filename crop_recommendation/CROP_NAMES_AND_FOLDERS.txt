@@ -1,0 +1,141 @@
+CROP RECOMMENDATION SYSTEM - ALL 59 CROPS
+==========================================
+
+1. Arecanut
+2. Arhar/Tur
+3. Bajra
+4. Banana
+5. Barley
+6. Black pepper
+7. Cardamom
+8. Cashewnut
+9. Castor seed
+10. Coconut
+11. Coriander
+12. Cotton(lint)
+13. Cowpea(Lobia)
+14. Dry Ginger
+15. Dry chillies
+16. Garlic
+17. Ginger
+18. Gram
+19. Groundnut
+20. Guar seed
+21. Horse-gram
+22. Jowar
+23. Jute
+24. Khesari
+25. Linseed
+26. Maize
+27. Masoor
+28. Mesta
+29. Moong(Green Gram)
+30. Moth
+31. Niger seed
+32. Oilseeds total
+33. Onion
+34. Other Cereals
+35. Other Kharif pulses
+36. Other Rabi pulses
+37. Other Summer Pulses
+38. Peas & beans (Pulses)
+39. Potato
+40. Ragi
+41. Rapeseed &Mustard
+42. Rice
+43. Safflower
+44. Sannhamp
+45. Sesamum
+46. Small millets
+47. Soyabean
+48. Sugarcane
+49. Sunflower
+50. Sweet potato
+51. Tapioca
+52. Tobacco
+53. Turmeric
+54. Urad
+55. Wheat
+56. chickpea
+57. cotton
+58. maize
+59. other oilseeds
+
+FOLDER STRUCTURE:
+==========================================
+
+crop_images/
+├── Arecanut/
+├── Arhar_Tur/
+├── Bajra/
+├── Banana/
+├── Barley/
+├── Black pepper/
+├── Cardamom/
+├── Cashewnut/
+├── Castor seed/
+├── Coconut/
+├── Coriander/
+├── Cotton(lint)/
+├── Cowpea(Lobia)/
+├── Dry Ginger/
+├── Dry chillies/
+├── Garlic/
+├── Ginger/
+├── Gram/
+├── Groundnut/
+├── Guar seed/
+├── Horse-gram/
+├── Jowar/
+├── Jute/
+├── Khesari/
+├── Linseed/
+├── Maize/
+├── Masoor/
+├── Mesta/
+├── Moong(Green Gram)/
+├── Moth/
+├── Niger seed/
+├── Oilseeds total/
+├── Onion/
+├── Other Cereals/
+├── Other Kharif pulses/
+├── Other Rabi pulses/
+├── Other Summer Pulses/
+├── Peas & beans (Pulses)/
+├── Potato/
+├── Ragi/
+├── Rapeseed &Mustard/
+├── Rice/
+├── Safflower/
+├── Sannhamp/
+├── Sesamum/
+├── Small millets/
+├── Soyabean/
+├── Sugarcane/
+├── Sunflower/
+├── Sweet potato/
+├── Tapioca/
+├── Tobacco/
+├── Turmeric/
+├── Urad/
+├── Wheat/
+├── chickpea/
+├── cotton/
+├── maize/
+└── other oilseeds/
+
+INSTRUCTIONS FOR ADDING IMAGES:
+==========================================
+
+1. Place crop image files (.jpg, .png, etc.) in their respective folders
+2. Example folder paths:
+   - c:\Users\shrik\Desktop\Project\Crop Recommendation System\crop_recommendation\crop_images\Rice\
+   - c:\Users\shrik\Desktop\Project\Crop Recommendation System\crop_recommendation\crop_images\Wheat\
+   - c:\Users\shrik\Desktop\Project\Crop Recommendation System\crop_recommendation\crop_images\Maize\
+
+3. You can add multiple images per crop folder
+4. The app will display the first image found in each crop folder
+5. Supported formats: .jpg, .jpeg, .png, .bmp, .gif
+
+Total Crops: 59
