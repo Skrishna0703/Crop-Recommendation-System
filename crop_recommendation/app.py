@@ -406,8 +406,29 @@ def load_model_artifacts():
                 model_path = path
                 break
         
+        # If model not found, try to train it
         if model_path is None:
-            return None, None, None, f"Model files not found. Searched in: {', '.join(possible_paths)}"
+            # Use the first viable path (typically __file__ directory)
+            model_path = possible_paths[0]
+            model_dir = os.path.join(model_path, 'model')
+            
+            # Check if Dataset directory exists
+            dataset_path = os.path.join(model_path, 'Dataset')
+            data_path = os.path.join(model_path, 'data')
+            
+            if os.path.exists(dataset_path) or os.path.exists(data_path):
+                # Try to import and run training
+                try:
+                    from train_model import train_model as train_fn
+                    original_cwd = os.getcwd()
+                    os.chdir(model_path)
+                    train_fn()
+                    os.chdir(original_cwd)
+                except Exception as train_error:
+                    os.chdir(original_cwd) if 'original_cwd' in locals() else None
+                    return None, None, None, f"Training failed: {str(train_error)}"
+            else:
+                return None, None, None, f"Model files not found at {model_path}/model/ and Dataset directory missing. Cannot auto-train."
         
         model = joblib.load(os.path.join(model_path, 'model/model.pkl'))
         scaler = joblib.load(os.path.join(model_path, 'model/scaler.pkl'))
