@@ -650,7 +650,7 @@ if button_clicked:
                 <div style="margin-bottom: 12px;">Powered by scikit-learn • XGBoost • Pandas • NumPy</div>
                 <div style="margin-bottom: 12px;">Trained on 8,313+ Samples | 4 Ensemble Models | 59 Crop Varieties</div>
                 <div style="margin-top: 18px; font-size: 0.9em; color: #666;">
-                    © 2026 Crop Recommendation AI | All Rights Reserved
+                    haritnavinya | All right reserved
                 </div>
             </div>
         </div>
