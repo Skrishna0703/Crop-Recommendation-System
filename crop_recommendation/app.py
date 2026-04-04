@@ -383,13 +383,38 @@ st.markdown("""
 @st.cache_resource
 def load_model_artifacts():
     try:
+        # Try multiple path strategies
+        possible_paths = []
+        
+        # Strategy 1: Use __file__ directory
         base_path = os.path.dirname(os.path.abspath(__file__))
-        model = joblib.load(os.path.join(base_path, 'model/model.pkl'))
-        scaler = joblib.load(os.path.join(base_path, 'model/scaler.pkl'))
+        possible_paths.append(base_path)
+        
+        # Strategy 2: Use current working directory
+        possible_paths.append(os.getcwd())
+        
+        # Strategy 3: Check if we're in a subdirectory
+        if os.path.basename(os.getcwd()) != 'crop_recommendation':
+            crop_rec_path = os.path.join(os.getcwd(), 'crop_recommendation')
+            if os.path.exists(crop_rec_path):
+                possible_paths.append(crop_rec_path)
+        
+        model_path = None
+        for path in possible_paths:
+            test_model_path = os.path.join(path, 'model', 'model.pkl')
+            if os.path.exists(test_model_path):
+                model_path = path
+                break
+        
+        if model_path is None:
+            return None, None, None, f"Model files not found. Searched in: {', '.join(possible_paths)}"
+        
+        model = joblib.load(os.path.join(model_path, 'model/model.pkl'))
+        scaler = joblib.load(os.path.join(model_path, 'model/scaler.pkl'))
         try:
-            encoders = joblib.load(os.path.join(base_path, 'model/encoders.pkl'))
+            encoders = joblib.load(os.path.join(model_path, 'model/encoders.pkl'))
         except:
-            encoders = {'crop': joblib.load(os.path.join(base_path, 'model/label_encoder.pkl'))}
+            encoders = {'crop': joblib.load(os.path.join(model_path, 'model/label_encoder.pkl'))}
         return model, scaler, encoders, None
     except Exception as e:
         return None, None, None, str(e)
