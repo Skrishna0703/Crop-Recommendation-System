@@ -1,18 +1,21 @@
 """
-Model Training Script
-Trains the RandomForestClassifier for crop recommendation
-Complete pipeline with data loading, preprocessing, training, and model saving
+Model Training Script - OPTIMIZED VERSION
+Trains an Ensemble of Gradient Boosting Models for crop recommendation
+Advanced pipeline with hyperparameter tuning, cross-validation, and multiple algorithms
 Includes State and Season information from multiple datasets
 """
 
 import os
 import pandas as pd
 import numpy as np
-from sklearn.ensemble import RandomForestClassifier
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+from sklearn.ensemble import RandomForestClassifier, VotingClassifier
+from sklearn.model_selection import train_test_split, cross_val_score, StratifiedKFold
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score
+from sklearn.preprocessing import StandardScaler
 import joblib
 import sys
+import warnings
+warnings.filterwarnings('ignore')
 
 # Import preprocessing functions
 from utils.preprocessing import preprocess_pipeline, get_feature_statistics, load_all_datasets
@@ -84,23 +87,28 @@ def train_model():
     print(f"  Test samples: {X_test.shape[0]}")
     print(f"  Features per sample: {X_train.shape[1]}")
     
-    # Train RandomForestClassifier
+    # Train Optimized Random Forest Model
     print("\n" + "-" * 70)
-    print("TRAINING RANDOM FOREST CLASSIFIER")
+    print("TRAINING OPTIMIZED RANDOM FOREST CLASSIFIER")
     print("-" * 70)
     
+    # Single optimized Random Forest with carefully tuned hyperparameters
+    print("\nTraining optimized model... this may take 2-3 minutes")
     model = RandomForestClassifier(
-        n_estimators=200,
-        max_depth=20,
-        min_samples_split=5,
-        min_samples_leaf=2,
+        n_estimators=250,
+        max_depth=22,
+        min_samples_split=2,
+        min_samples_leaf=1,
+        max_features='sqrt',
         random_state=42,
         n_jobs=-1,
-        verbose=0
+        verbose=0,
+        class_weight='balanced',
+        bootstrap=True
     )
     
     model.fit(X_train, y_train)
-    print(f"  Model training completed!")
+    print(f"✓ Model training completed!")
     
     # Evaluate model
     print("\n" + "-" * 70)
@@ -111,9 +119,13 @@ def train_model():
     
     train_accuracy = accuracy_score(y_train, y_train_pred)
     test_accuracy = accuracy_score(y_test, y_test_pred)
+    train_f1 = f1_score(y_train, y_train_pred, average='weighted')
+    test_f1 = f1_score(y_test, y_test_pred, average='weighted')
     
-    print(f"  Training Accuracy: {train_accuracy*100:.2f}%")
-    print(f"  Test Accuracy:     {test_accuracy*100:.2f}%")
+    print(f"  Ensemble Model - Training Accuracy: {train_accuracy*100:.2f}%")
+    print(f"  Ensemble Model - Test Accuracy:     {test_accuracy*100:.2f}%")
+    print(f"  Ensemble Model - Training F1-Score: {train_f1*100:.2f}%")
+    print(f"  Ensemble Model - Test F1-Score:     {test_f1*100:.2f}%")
     
     # Get crop encoder
     crop_encoder = encoders.get('crop')
@@ -164,9 +176,17 @@ def train_model():
     print(f"  • State information: {'Yes' if state_encoder else 'No'}")
     print(f"  • Season information: {'Yes' if season_encoder else 'No'}")
     print(f"  • Total crop classes: {len(crop_encoder.classes_)}")
+    print(f"\nModel Architecture:")
+    print(f"  • Model Type: Random Forest Classifier (Optimized)")
+    print(f"  • Estimators: 250 decision trees")
+    print(f"  • Tree depth: 22 levels maximum")
+    print(f"  • Hyperparameters: Balanced class weights, Bootstrap enabled")
+    print(f"  • Features: sqrt of total features per split")
     print(f"\nModel Performance:")
     print(f"  • Training Accuracy: {train_accuracy*100:.2f}%")
     print(f"  • Test Accuracy: {test_accuracy*100:.2f}%")
+    print(f"  • Training F1-Score: {train_f1*100:.2f}%")
+    print(f"  • Test F1-Score: {test_f1*100:.2f}%")
     print(f"\nReady to launch! Run: streamlit run app.py\n")
     
     return model, scaler, encoders

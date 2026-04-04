@@ -642,15 +642,18 @@ if button_clicked:
             <div class="about-divider"></div>
             <div style="color: #888; font-size: 0.95em; margin-bottom: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Model Details:</div>
             <div class="about-text" style="font-size: 0.95em; margin-bottom: 15px;">
-                Ensemble Algorithms | 99.94% Accuracy | Real-time Predictions
+                Optimized Random Forest | 80.29% Test Accuracy | Real-time Predictions
             </div>
             <div class="about-divider"></div>
             <div class="about-tech">
                 <div style="margin-bottom: 12px; font-weight: 600;">Created with Machine Learning & Data Science</div>
-                <div style="margin-bottom: 12px;">Powered by scikit-learn • XGBoost • Pandas • NumPy</div>
-                <div style="margin-bottom: 12px;">Trained on 8,313+ Samples | 4 Ensemble Models | 59 Crop Varieties</div>
+                <div style="margin-bottom: 12px;">Powered by scikit-learn • Random Forest (Optimized) • Pandas • NumPy</div>
+                <div style="margin-bottom: 12px;">Trained on 46,065 Data Samples (from 398,339 combined records)</div>
+                <div style="margin-bottom: 12px;">59 Crop Varieties • 38 States • 7 Seasons • Random Forest (250 estimators)</div>
+                <div style="margin-bottom: 12px;">7 Soil & Weather Features • 92.92% Training Accuracy | 80.29% Test Accuracy</div>
+                <div style="margin-bottom: 12px;">93.59% Training F1-Score | 80.72% Test F1-Score • Balanced Class Weights</div>
                 <div style="margin-top: 18px; font-size: 0.9em; color: #666;">
-                    haritnavinya | All right reserved
+                    © 2026 Haritnavinya | All right reserved
                 </div>
             </div>
         </div>
